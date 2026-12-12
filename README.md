@@ -1,2 +1,79 @@
-# Dynamic-Extremum-Mapping
-Official implementation and numerical verification for "Unraveling Neural Networks via Dynamic Extremum Mapping" (arXiv:2507.03885) — Homogeneous Extremum Solver (HES).
+# Unraveling Neural Networks via Dynamic Extremum Mapping
+
+[![arXiv](https://shields.io)](https://arxiv.org)
+[![License: MIT](https://shields.io)](LICENSE)
+[![Python 3.9+](https://shields.io)](https://python.org)
+
+Official numerical verification and extensible research codebase for the paper:
+> **Unraveling Neural Networks via Dynamic Extremum Mapping: An Analytical Perspective on Generalization and Optimization**  
+> *Shengjian Chen* (Intelligent Robotics Center, Ji Hua Laboratory)
+
+---
+
+## 🔍 Overview
+
+This repository implements the **Homogeneous Extremum Solver (HES)** and reproduces all numerical verification experiments from our paper. Rather than viewing neural network learning exclusively as black-box empirical risk minimization, we formalize classification as mapping training instances onto the local extrema of coupled smooth response functions ($\nabla_x h_v^{[n]}(x^{(i)}) = \mathbf{0}$):
+
+- **Polynomial-Time Output Selection:** Reduces output-stage extremum alignment to solving homogeneous linear systems via orthogonal null-space selection and linear programming.
+- **Second-Order Local Flatness ($\mathcal{O}(\|\Delta x\|^2)$):** Enforcing zero first-order spatial gradients eliminates linear Taylor perturbation terms, creating smooth generalization plateaus around training samples.
+- **Analytical Warm-Start for Backpropagation:** Initializes network weights directly on an active, non-saturated extremum manifold using minimal anchor subsets.
+
+---
+
+## 📊 Key Experimental Results
+
+### 1. Exact 1D Multi-Class Extremum Alignment (`experiments/exp1_1d_alignment.py`)
+Achieves $100\%$ classification accuracy with machine-precision stationarity ($\max |\partial h_v^{[2]}/\partial x| < 10^{-15}$), while naturally forming smooth unoccupied maxima between adjacent troughs.
+<p align="center">
+  <img src="assets/exp1_1d_extremum_alignment.png" width="75%">
+</p>
+
+### 2. 2D Extremum Plateaus & Second-Order Robustness (`experiments/exp2_2d_robustness.py`)
+Confirms $\mathcal{O}(\|\Delta x\|^2)$ output stability under isotropic Gaussian perturbations (empirical log-log decay slope **1.99** vs. **1.00** for standard slope-based fitting).
+<p align="center">
+  <img src="assets/exp2_2d_robustness.png" width="88%">
+</p>
+
+### 3. Analytical Null-Space Initialization on UCI Digits (`experiments/exp3_hes_init_bp.py`)
+Initializing with just **0.74%** randomly sampled anchor instances boosts zero-shot test accuracy from $11.38\%$ to **$33.24\%$** and accelerates Adam backpropagation from $71.16\%$ to **$93.24\%$**.
+<p align="center">
+  <img src="assets/exp3_hes_init_bp.png" width="88%">
+</p>
+
+---
+
+## 🚀 Quick Start
+
+```bash
+git clone https://github.com<Your-GitHub-Username>/Dynamic-Extremum-Mapping.git
+cd Dynamic-Extremum-Mapping
+pip install -r requirements.txt
+
+# Run numerical verification experiments
+python experiments/exp1_1d_alignment.py
+python experiments/exp2_2d_robustness.py
+python experiments/exp3_hes_init_bp.py
+```
+
+---
+
+## 🗺️ Research Roadmap & Upcoming Extensions
+
+This repository is structured for continuous expansion. Planned modules include:
+- [x] Output-stage exact null-space LP solver (`u = n`) & 1D/2D/UCI Digits verification
+- [ ] **Geometric Cluster-Center Anchor Selection:** Integrating $k$-means / boundary-aware anchor sampling to further improve zero-shot initialization accuracy
+- [ ] **Smooth LLM Activations:** Extending HES differential verification to $\mathrm{GELU}$ and $\mathrm{SiLU}/\mathrm{Swish}$ networks
+- [ ] **Multi-Layer Rank-One Factorization (`u < n`):** Spectral and manifold optimization solvers for tensor-lifted null spaces
+
+---
+
+## 📝 Citation
+
+```bibtex
+@article{chen2026extremum,
+  title={Unraveling Neural Networks via Dynamic Extremum Mapping: An Analytical Perspective on Generalization and Optimization},
+  author={Chen, Shengjian},
+  journal={arXiv preprint arXiv:2507.03885},
+  year={2026}
+}
+```
