@@ -45,7 +45,7 @@ Initializing with just **0.74%** randomly sampled anchor instances boosts zero-s
 ## 🚀 Quick Start
 
 ```bash
-git clone https://github.com<Your-GitHub-Username>/Dynamic-Extremum-Mapping.git
+git clone https://github.com<ShengjianChen0524>/Dynamic-Extremum-Mapping.git
 cd Dynamic-Extremum-Mapping
 pip install -r requirements.txt
 
