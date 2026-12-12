@@ -23,7 +23,7 @@ This repository implements the **Homogeneous Extremum Solver (HES)** and reprodu
 ## 📊 Key Experimental Results
 
 ### 1. Exact 1D Multi-Class Extremum Alignment (`experiments/exp1_1d_alignment.py`)
-Achieves $100\%$ classification accuracy with machine-precision stationarity ($\max |\partial h_v^{[2]}/\partial x| < 10^{-15}$), while naturally forming smooth unoccupied maxima between adjacent troughs.
+Achieves **100%** classification accuracy with machine-precision stationarity ($\max |\partial h_v^{[2]}/\partial x| < 10^{-15}$), while naturally forming smooth unoccupied maxima between adjacent troughs.
 <p align="center">
   <img src="assets/exp1_1d_extremum_alignment.png" width="75%">
 </p>
@@ -35,7 +35,7 @@ Confirms $\mathcal{O}(\|\Delta x\|^2)$ output stability under isotropic Gaussian
 </p>
 
 ### 3. Analytical Null-Space Initialization on UCI Digits (`experiments/exp3_hes_init_bp.py`)
-Initializing with just **0.74%** randomly sampled anchor instances boosts zero-shot test accuracy from $11.38\%$ to **$33.24\%$** and accelerates Adam backpropagation from $71.16\%$ to **$93.24\%$**.
+Initializing with just **0.74%** randomly sampled anchor instances boosts zero-shot test accuracy from 11.38% to **33.24%** and accelerates Adam backpropagation from 71.16% to **93.24%**.
 <p align="center">
   <img src="assets/exp3_hes_init_bp.png" width="88%">
 </p>
