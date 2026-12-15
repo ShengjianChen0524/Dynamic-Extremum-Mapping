@@ -114,7 +114,7 @@ def run_experiment_2():
 
     plt.tight_layout()
     plt.savefig("img/exp2_2d_robustness.pdf", bbox_inches="tight")
-    plt.savefig("img/exp2_2d_robustness.png", dpi=600, bbox_inches="tight")
+    plt.savefig("assets/exp2_2d_robustness.png", dpi=600, bbox_inches="tight")
     plt.close()
     print("Saved ./img/exp2_2d_robustness.pdf")
 

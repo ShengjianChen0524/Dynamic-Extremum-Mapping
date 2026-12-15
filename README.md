@@ -1,8 +1,10 @@
 # Unraveling Neural Networks via Dynamic Extremum Mapping
 
-[![arXiv](https://shields.io)](https://arxiv.org)
-[![License: MIT](https://shields.io)](LICENSE)
-[![Python 3.9+](https://shields.io)](https://python.org)
+<p>
+  <a href="https://arxiv.org/abs/2507.03885"><img src="https://shields.io" alt="arXiv"></a>
+  <a href="LICENSE"><img src="https://shields.io" alt="License: MIT"></a>
+  <a href="https://python.org"><img src="https://shields.io" alt="Python 3.9+"></a>
+</p>
 
 Official numerical verification and extensible research codebase for the paper:
 > **Unraveling Neural Networks via Dynamic Extremum Mapping: An Analytical Perspective on Generalization and Optimization**  
@@ -28,20 +30,20 @@ Achieves **100%** classification accuracy with machine-precision stationarity ($
   <img src="assets/exp1_1d_extremum_alignment.png" width="75%">
 </p>
 
-### 2. 2D Extremum Plateaus & Second-Order Robustness (`experiments/exp2_2d_robustness.py`)
+### 2. 2D Extremum Plateaus & Second-Order Robustness (`experiments/exp2_2d_surface_robustness.py`)
 Confirms $\mathcal{O}(\|\Delta x\|^2)$ output stability under isotropic Gaussian perturbations (empirical log-log decay slope **1.99** vs. **1.00** for standard slope-based fitting).
 <p align="center">
   <img src="assets/exp2_2d_robustness.png" width="88%">
 </p>
 
-### 3. Analytical Null-Space Initialization on UCI Digits (`experiments/exp3_hes_init_bp.py`)
+### 3. Analytical Null-Space Initialization on UCI Digits (`experiments/exp3_hes_initialization_bp.py`)
 Initializing with just **0.74%** randomly sampled anchor instances boosts zero-shot test accuracy from 11.38% to **33.24%** and accelerates Adam backpropagation from 71.16% to **93.24%**.
 <p align="center">
   <img src="assets/exp3_hes_init_bp.png" width="88%">
 </p>
 
 ### 4. Modern Smooth LLM Activations (`experiments/exp4_smooth_llm_activations.py`)
-Validates exact stationarity alignment ($100\%$ accuracy, $\max \|\nabla_x h\| \sim 10^{-14}$) and strict saddle-point exclusion across **Sigmoid**, **SiLU/Swish** (LLaMA/Qwen), and **GELU** (GPT/Transformer) on the multi-class Iris dataset.
+Validates exact stationarity alignment (**100%** accuracy, $\max \|\nabla_x h\| \sim 10^{-14}$) and strict saddle-point exclusion across **Sigmoid**, **SiLU/Swish** (LLaMA/Qwen), and **GELU** (GPT/Transformer) on the multi-class Iris dataset.
 <p align="center">
   <img src="assets/exp4_smooth_llm_activations.png" width="88%">
 </p>
@@ -51,14 +53,15 @@ Validates exact stationarity alignment ($100\%$ accuracy, $\max \|\nabla_x h\| \
 ## 🚀 Quick Start
 
 ```bash
-git clone https://github.com<ShengjianChen0524>/Dynamic-Extremum-Mapping.git
+git clone https://github.com/ShengjianChen0524/Dynamic-Extremum-Mapping.git
 cd Dynamic-Extremum-Mapping
 pip install -r requirements.txt
 
 # Run numerical verification experiments
 python experiments/exp1_1d_alignment.py
-python experiments/exp2_2d_robustness.py
-python experiments/exp3_hes_init_bp.py
+python experiments/exp2_2d_surface_robustness.py
+python experiments/exp3_hes_initialization_bp.py
+python experiments/exp4_smooth_llm_activations.py
 ```
 
 ---

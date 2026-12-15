@@ -140,7 +140,7 @@ def run_experiment_3():
 
     plt.tight_layout()
     plt.savefig("img/exp3_hes_init_bp.pdf", bbox_inches="tight")
-    plt.savefig("img/exp3_hes_init_bp.png", dpi=600, bbox_inches="tight")
+    plt.savefig("assets/exp3_hes_init_bp.png", dpi=600, bbox_inches="tight")
     plt.close()
     print("Saved ./img/exp3_hes_init_bp.pdf")
 

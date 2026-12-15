@@ -80,10 +80,13 @@ def run_experiment_4():
                  ha="center", va="bottom", fontsize=10, fontweight="bold")
 
     plt.tight_layout()
-    out_path = os.path.join(ROOT_DIR, "assets", "exp4_smooth_llm_activations.png")
-    plt.savefig(out_path, dpi=600, bbox_inches="tight")
+    os.makedirs(os.path.join(ROOT_DIR, "img"), exist_ok=True)
+    out_png = os.path.join(ROOT_DIR, "assets", "exp4_smooth_llm_activations.png")
+    out_pdf = os.path.join(ROOT_DIR, "img", "exp4_smooth_llm_activations.pdf")
+    plt.savefig(out_png, dpi=600, bbox_inches="tight")
+    plt.savefig(out_pdf, bbox_inches="tight")
     plt.close()
-    print(f"Saved {out_path}")
+    print(f"Saved {out_png} and {out_pdf}")
 
 if __name__ == "__main__":
     run_experiment_4()

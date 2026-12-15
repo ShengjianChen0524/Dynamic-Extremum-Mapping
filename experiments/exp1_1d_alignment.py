@@ -140,7 +140,7 @@ def run_experiment_1():
     fig.suptitle("Exact Extremum Alignment via HES Null-Space Selection ($M=9, l_1=64$)", fontsize=13, y=0.98)
     plt.tight_layout()
     plt.savefig("img/exp1_1d_extremum_alignment.pdf", bbox_inches="tight")
-    plt.savefig("img/exp1_1d_extremum_alignment.png", dpi=600, bbox_inches="tight")
+    plt.savefig("assets/exp1_1d_extremum_alignment.png", dpi=600, bbox_inches="tight")
     plt.close()
     print("Saved publication-grade plot to ./img/exp1_1d_extremum_alignment.pdf")
 
