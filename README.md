@@ -40,6 +40,12 @@ Initializing with just **0.74%** randomly sampled anchor instances boosts zero-s
   <img src="assets/exp3_hes_init_bp.png" width="88%">
 </p>
 
+### 4. Modern Smooth LLM Activations (`experiments/exp4_smooth_llm_activations.py`)
+Validates exact stationarity alignment ($100\%$ accuracy, $\max \|\nabla_x h\| \sim 10^{-14}$) and strict saddle-point exclusion across **Sigmoid**, **SiLU/Swish** (LLaMA/Qwen), and **GELU** (GPT/Transformer) on the multi-class Iris dataset.
+<p align="center">
+  <img src="assets/exp4_smooth_llm_activations.png" width="88%">
+</p>
+
 ---
 
 ## 🚀 Quick Start
@@ -62,7 +68,7 @@ python experiments/exp3_hes_init_bp.py
 This repository is structured for continuous expansion. Planned modules include:
 - [x] Output-stage exact null-space LP solver (`u = n`) & 1D/2D/UCI Digits verification
 - [ ] **Geometric Cluster-Center Anchor Selection:** Integrating $k$-means / boundary-aware anchor sampling to further improve zero-shot initialization accuracy
-- [ ] **Smooth LLM Activations:** Extending HES differential verification to $\mathrm{GELU}$ and $\mathrm{SiLU}/\mathrm{Swish}$ networks
+- [x] **Smooth LLM Activations:** Extending HES differential verification to $\mathrm{GELU}$ and $\mathrm{SiLU}/\mathrm{Swish}$ networks
 - [ ] **Multi-Layer Rank-One Factorization (`u < n`):** Spectral and manifold optimization solvers for tensor-lifted null spaces
 
 ---

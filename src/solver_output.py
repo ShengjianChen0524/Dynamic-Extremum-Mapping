@@ -106,7 +106,7 @@ def solve_hes_output_stage(
 
         c_obj = np.hstack([np.zeros(d), np.ones(d)])
         bounds = [(-weight_bound, weight_bound)] * d + [(0.0, weight_bound)] * d
-        res = linprog(c_obj, A_ub=np.vstack(A_ub), b_ub=np.vstack(b_ub).ravel(), bounds=bounds, method="highs")
+        res = linprog(c_obj, A_ub=np.vstack(A_ub), b_ub=np.hstack(b_ub), bounds=bounds, method="highs")
         if not res.success:
             raise RuntimeError(f"LP infeasible for class {v}: {res.message}")
         W2[v] = B @ res.x[:d]
