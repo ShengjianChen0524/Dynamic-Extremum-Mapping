@@ -2,7 +2,7 @@
 
 [![arXiv](https://img.shields.io/badge/arXiv-2507.03885-b31b1b.svg)](https://arxiv.org/abs/2507.03885)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.9+](img.shields.io/badge/python-3.9+-green.svg)](https://www.python.org)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9+-green.svg)](https://www.python.org)
 
 Official numerical verification and extensible research codebase for the paper:
 > **Unraveling Neural Networks via Dynamic Extremum Mapping: An Analytical Perspective on Generalization and Optimization**  
@@ -15,7 +15,7 @@ Official numerical verification and extensible research codebase for the paper:
 This repository implements the **Homogeneous Extremum Solver (HES)** and reproduces all numerical verification experiments from our paper. Rather than viewing neural network learning exclusively as black-box empirical risk minimization, we formalize classification as mapping training instances onto the local extrema of coupled smooth response functions ($\nabla_x h_v^{[n]}(x^{(i)}) = \mathbf{0}$):
 
 - **Polynomial-Time Output Selection:** Reduces output-stage extremum alignment to solving homogeneous linear systems via orthogonal null-space selection and linear programming.
-- **Second-Order Local Flatness:** Enforcing zero first-order spatial gradients ($\mathcal{O}(\lVert \Delta x \rVert^2)$) eliminates linear Taylor perturbation terms, creating smooth generalization plateaus around training samples.
+- **Second-Order Local Flatness:** Enforcing zero first-order spatial gradients ($\mathcal{O}(||\Delta x||^2)$) eliminates linear Taylor perturbation terms, creating smooth generalization plateaus around training samples.
 - **Analytical Warm-Start for Backpropagation:** Initializes network weights directly on an active, non-saturated extremum manifold using minimal anchor subsets.
 
 ---
