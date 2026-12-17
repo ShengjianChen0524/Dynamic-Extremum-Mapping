@@ -12,10 +12,10 @@ Official numerical verification and extensible research codebase for the paper:
 
 ## Overview
 
-This repository implements the **Homogeneous Extremum Solver (HES)** and reproduces all numerical verification experiments from our paper. Rather than viewing neural network learning exclusively as black-box empirical risk minimization, we formalize classification as mapping training instances onto the local extrema of coupled smooth response functions (\(\nabla_x h_v^{[n]}(x^{(i)}) = \mathbf{0}\)):
+This repository implements the **Homogeneous Extremum Solver (HES)** and reproduces all numerical verification experiments from our paper. Rather than viewing neural network learning exclusively as black-box empirical risk minimization, we formalize classification as mapping training instances onto the local extrema of coupled smooth response functions ($\nabla_x h_v^{[n]}(x^{(i)}) = \mathbf{0}$):
 
 - **Polynomial-Time Output Selection:** Reduces output-stage extremum alignment to solving homogeneous linear systems via orthogonal null-space selection and linear programming.
-- **Second-Order Local Flatness:** Enforcing zero first-order spatial gradients (\(\mathcal{O}(\Vert \Delta x \Vert^2)\)) eliminates linear Taylor perturbation terms, creating smooth generalization plateaus around training samples.
+- **Second-Order Local Flatness:** Enforcing zero first-order spatial gradients ($\mathcal{O}(\Vert \Delta x \Vert^2)$) eliminates linear Taylor perturbation terms, creating smooth generalization plateaus around training samples.
 - **Analytical Warm-Start for Backpropagation:** Initializes network weights directly on an active, non-saturated extremum manifold using minimal anchor subsets.
 
 ---
@@ -84,7 +84,7 @@ Demonstrates that geometric $k$-means representative anchors (**0.74%** of train
 ## Quick Start
 
 ```bash
-git clone https://github.com
+git clone https://github.com/ShengjianChen0524/Dynamic-Extremum-Mapping.git
 cd Dynamic-Extremum-Mapping
 pip install -r requirements.txt
 
