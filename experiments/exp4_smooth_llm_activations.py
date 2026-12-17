@@ -12,11 +12,18 @@ if ROOT_DIR not in sys.path:
 
 from src import solve_hes_output_stage
 
+
 os.makedirs(os.path.join(ROOT_DIR, "assets"), exist_ok=True)
+os.makedirs(os.path.join(ROOT_DIR, "img"), exist_ok=True)
 plt.rcParams.update({
-    "font.family": "serif", "mathtext.fontset": "stix",
-    "font.size": 10.5, "axes.linewidth": 1.1
+    "font.family": "serif",
+    "mathtext.fontset": "stix",
+    "font.size": 10.5,
+    "axes.linewidth": 1.1,
+    "pdf.fonttype": 42,
+    "ps.fonttype": 42,
 })
+
 
 def run_experiment_4():
     # 1. 加载真实多分类数据集 (Iris: m = 4 维特征, N = 3 个类别, 每类取 5 个代表样本共 M = 15)
@@ -80,7 +87,6 @@ def run_experiment_4():
                  ha="center", va="bottom", fontsize=10, fontweight="bold")
 
     plt.tight_layout()
-    os.makedirs(os.path.join(ROOT_DIR, "img"), exist_ok=True)
     out_png = os.path.join(ROOT_DIR, "assets", "exp4_smooth_llm_activations.png")
     out_pdf = os.path.join(ROOT_DIR, "img", "exp4_smooth_llm_activations.pdf")
     plt.savefig(out_png, dpi=600, bbox_inches="tight")
