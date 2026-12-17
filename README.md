@@ -10,17 +10,44 @@ Official numerical verification and extensible research codebase for the paper:
 
 ---
 
-## 🔍 Overview
+## Overview
 
-This repository implements the **Homogeneous Extremum Solver (HES)** and reproduces all numerical verification experiments from our paper. Rather than viewing neural network learning exclusively as black-box empirical risk minimization, we formalize classification as mapping training instances onto the local extrema of coupled smooth response functions ($\nabla_x h_v^{[n]}(x^{(i)}) = \mathbf{0}$):
+This repository implements the **Homogeneous Extremum Solver (HES)** and reproduces all numerical verification experiments from our paper. Rather than viewing neural network learning exclusively as black-box empirical risk minimization, we formalize classification as mapping training instances onto the local extrema of coupled smooth response functions (\(\nabla_x h_v^{[n]}(x^{(i)}) = \mathbf{0}\)):
 
 - **Polynomial-Time Output Selection:** Reduces output-stage extremum alignment to solving homogeneous linear systems via orthogonal null-space selection and linear programming.
-- **Second-Order Local Flatness:** Enforcing zero first-order spatial gradients ($\mathcal{O}(||\Delta x||^2)$) eliminates linear Taylor perturbation terms, creating smooth generalization plateaus around training samples.
+- **Second-Order Local Flatness:** Enforcing zero first-order spatial gradients (\(\mathcal{O}(\Vert \Delta x \Vert^2)\)) eliminates linear Taylor perturbation terms, creating smooth generalization plateaus around training samples.
 - **Analytical Warm-Start for Backpropagation:** Initializes network weights directly on an active, non-saturated extremum manifold using minimal anchor subsets.
 
 ---
 
-## 📊 Key Experimental Results
+## Repository Structure
+
+```text
+Dynamic-Extremum-Mapping/
+├── assets/
+│   ├── exp1_1d_extremum_alignment.png
+│   ├── exp2_2d_robustness.png
+│   ├── exp3_hes_init_bp.png
+│   ├── exp4_smooth_llm_activations.png
+│   └── exp5_clustering_and_multilayer.png
+├── src/
+│   ├── __init__.py
+│   ├── solver_output.py                   # Output-stage SVD null-space + HiGHS LP solver
+│   └── cluster_anchors.py                 # Geometric k-means representative anchor selection
+├── experiments/
+│   ├── exp1_1d_alignment.py               # 1D multi-class extremum alignment & unoccupied maxima
+│   ├── exp2_2d_surface_robustness.py      # 2D extremum plateaus & second-order perturbation decay
+│   ├── exp3_hes_initialization_bp.py      # Analytical null-space initialization on UCI Digits
+│   ├── exp4_smooth_llm_activations.py     # Cross-activation verification (Sigmoid, SiLU, GELU)
+│   └── exp5_clustering_and_multilayer.py  # K-means clustering anchors & n=3 multi-layer backtracking
+├── requirements.txt
+├── LICENSE
+└── README.md
+```
+
+---
+
+## Key Experimental Results
 
 ### 1. Exact 1D Multi-Class Extremum Alignment (`experiments/exp1_1d_alignment.py`)
 Achieves **100%** classification accuracy with machine-precision stationarity ($\max |\partial h_v^{[2]}/\partial x| < 10^{-15}$), while naturally forming smooth unoccupied maxima between adjacent troughs.
@@ -29,7 +56,7 @@ Achieves **100%** classification accuracy with machine-precision stationarity ($
 </p>
 
 ### 2. 2D Extremum Plateaus & Second-Order Robustness (`experiments/exp2_2d_surface_robustness.py`)
-Confirms $\mathcal{O}(\|\Delta x\|^2)$ output stability under isotropic Gaussian perturbations (empirical log-log decay slope **1.99** vs. **1.00** for standard slope-based fitting).
+Confirms $\mathcal{O}(\Vert \Delta x \Vert^2)$ output stability under isotropic Gaussian perturbations (empirical log-log decay slope **1.99** vs. **1.00** for standard slope-based fitting).
 <p align="center">
   <img src="assets/exp2_2d_robustness.png" width="88%">
 </p>
@@ -41,17 +68,23 @@ Initializing with just **0.74%** randomly sampled anchor instances boosts zero-s
 </p>
 
 ### 4. Modern Smooth LLM Activations (`experiments/exp4_smooth_llm_activations.py`)
-Validates exact stationarity alignment (**100%** accuracy, $\max \|\nabla_x h\| \sim 10^{-14}$) and strict saddle-point exclusion across **Sigmoid**, **SiLU/Swish** (LLaMA/Qwen), and **GELU** (GPT/Transformer) on the multi-class Iris dataset.
+Validates exact stationarity alignment (**100%** accuracy, $\max \Vert \nabla_x h \Vert \sim 10^{-14}$) and strict saddle-point exclusion across **Sigmoid**, **SiLU/Swish** (LLaMA/Qwen), and **GELU** (GPT/Transformer) on the multi-class Iris dataset.
 <p align="center">
   <img src="assets/exp4_smooth_llm_activations.png" width="88%">
 </p>
 
+### 5. Surface-Neighborhood Clustering & Multi-Layer Backtracking (`experiments/exp5_clustering_and_multilayer.py`)
+Demonstrates that geometric $k$-means representative anchors (**0.74%** of training data) boost zero-shot accuracy to **24.71%** on modern $\mathrm{SiLU}$ networks, while multi-layer backtracking ($u=3 \to 2$) resolves bottlenecked architectures ($2 \to 64 \to 24 \to 2$) to **$1.35 \times 10^{-11}$** stationarity residual within **298.8 ms**.
+<p align="center">
+  <img src="assets/exp5_clustering_and_multilayer.png" width="88%">
+</p>
+
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
-git clone https://github.com/ShengjianChen0524/Dynamic-Extremum-Mapping.git
+git clone https://github.com
 cd Dynamic-Extremum-Mapping
 pip install -r requirements.txt
 
@@ -60,21 +93,22 @@ python experiments/exp1_1d_alignment.py
 python experiments/exp2_2d_surface_robustness.py
 python experiments/exp3_hes_initialization_bp.py
 python experiments/exp4_smooth_llm_activations.py
+python experiments/exp5_clustering_and_multilayer.py
 ```
 
 ---
 
-## 🗺️ Research Roadmap & Upcoming Extensions
+## Research Roadmap & Upcoming Extensions
 
-This repository is structured for continuous expansion. Planned modules include:
+This repository is structured for continuous expansion. Implemented and planned modules include:
 - [x] Output-stage exact null-space LP solver (`u = n`) & 1D/2D/UCI Digits verification
-- [ ] **Geometric Cluster-Center Anchor Selection:** Integrating $k$-means / boundary-aware anchor sampling to further improve zero-shot initialization accuracy
+- [x] **Geometric Cluster-Center Anchor Selection:** Integrating $k$-means representative anchor sampling (`src/cluster_anchors.py`) to improve zero-shot initialization accuracy
 - [x] **Smooth LLM Activations:** Extending HES differential verification to $\mathrm{GELU}$ and $\mathrm{SiLU}/\mathrm{Swish}$ networks
-- [ ] **Multi-Layer Rank-One Factorization (`u < n`):** Spectral and manifold optimization solvers for tensor-lifted null spaces
+- [x] **Multi-Layer Backtracking (`u < n`):** Joint tangent-space resolution for bottlenecked deep architectures
 
 ---
 
-## 📝 Citation
+## Citation
 
 ```bibtex
 @article{chen2026extremum,
