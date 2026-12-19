@@ -6,15 +6,15 @@ from sklearn.datasets import load_iris
 from sklearn.preprocessing import StandardScaler
 
 # 确保能直接导入项目根目录下的 src 核心模块
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 if ROOT_DIR not in sys.path:
     sys.path.append(ROOT_DIR)
 
 from src import solve_hes_output_stage
 
 
-os.makedirs(os.path.join(ROOT_DIR, "assets"), exist_ok=True)
-os.makedirs(os.path.join(ROOT_DIR, "img"), exist_ok=True)
+os.makedirs(os.path.join(ROOT_DIR, "assets", "paper1"), exist_ok=True)
+os.makedirs(os.path.join(ROOT_DIR, "img", "paper1"), exist_ok=True)
 plt.rcParams.update({
     "font.family": "serif",
     "mathtext.fontset": "stix",

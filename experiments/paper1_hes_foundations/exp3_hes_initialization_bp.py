@@ -6,14 +6,14 @@ from sklearn.datasets import load_digits
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 if ROOT_DIR not in sys.path:
     sys.path.append(ROOT_DIR)
 
 from src import get_activation_and_derivs, solve_hes_output_stage
 
-os.makedirs(os.path.join(ROOT_DIR, "assets"), exist_ok=True)
-os.makedirs(os.path.join(ROOT_DIR, "img"), exist_ok=True)
+os.makedirs(os.path.join(ROOT_DIR, "assets", "paper1"), exist_ok=True)
+os.makedirs(os.path.join(ROOT_DIR, "img", "paper1"), exist_ok=True)
 plt.rcParams.update({
     "font.family": "serif",
     "mathtext.fontset": "stix",
